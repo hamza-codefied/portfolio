@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@import "./fonts/stylesheet.css";
+
+@theme {
+  /* Overrides Tailwind's default sans stack, so font-sans (and the
+     unprefixed body font) renders in Helvetica Now Display everywhere. */
+  --font-sans: 'Helvetica Now Display', ui-sans-serif, system-ui, sans-serif;
+
+  /* Navy — primary surface/background scale. */
+  --color-navy-50: #eef1f8;
+  --color-navy-100: #d7deed;
+  --color-navy-200: #aebcdb;
+  --color-navy-300: #7f93bf;
+  --color-navy-400: #52699a;
+  --color-navy-500: #354c78;
+  --color-navy-600: #253760;
+  --color-navy-700: #1a2947;
+  --color-navy-800: #0f1a30;
+  --color-navy-900: #0a1222;
+  --color-navy-950: #060a16;
+
+  /* Gold — brand accent, sourced from the client-specified #C9A736. */
+  --color-gold-50: #faf6e8;
+  --color-gold-100: #f2e7c0;
+  --color-gold-200: #e8d68e;
+  --color-gold-300: #ddc55d;
+  --color-gold-400: #d3b644;
+  --color-gold-500: #c9a736;
+  --color-gold-600: #a8892b;
+  --color-gold-700: #816823;
+  --color-gold-800: #5c4a19;
+  --color-gold-900: #3a2f10;
+
+  --color-brand: var(--color-gold-500);
+
+  /* Matches the font-weight values declared in ./fonts/stylesheet.css so
+     each utility below selects the correct @font-face. */
+  --font-weight-hairline: 100;
+  --font-weight-thin: 150;
+  --font-weight-extralight: 250;
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --font-weight-black: 900;
+  --font-weight-extrablack: 950;
+
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-14px);
+    }
+  }
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+    /* Reserved permanently so toggling body overflow (page loader, mobile
+       menu) never changes the viewport width and jerks fixed elements. */
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    @apply antialiased font-sans bg-navy-950 text-navy-50;
+  }
+
+  ::selection {
+    @apply bg-gold-500/30 text-gold-100;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    background: linear-gradient(120deg, #f2e7c0 0%, #c9a736 45%, #816823 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .noise-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  }
+}
