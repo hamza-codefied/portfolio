@@ -1,4 +1,6 @@
-import { motion } from 'framer-motion';
+'use client';
+
+import { AnimatePresence, motion } from 'framer-motion';
 import { useState, type FormEvent } from 'react';
 import { profile } from '../data/resume';
 import { PageHero } from '../components/ui/PageHero';
@@ -19,7 +21,7 @@ const channels = [
   },
   {
     label: 'GitHub',
-    value: 'HamzaAli198',
+    value: 'hamza-codefied',
     href: profile.github,
     icon: '⌥',
   },
@@ -36,27 +38,61 @@ type Field = {
   label: string;
   type?: string;
   textarea?: boolean;
+  required?: boolean;
 };
 
 const fields: Field[] = [
-  { name: 'name', label: 'Your Name' },
-  { name: 'email', label: 'Email Address', type: 'email' },
+  { name: 'name', label: 'Your Name', required: true },
+  { name: 'email', label: 'Email Address', type: 'email', required: true },
   { name: 'subject', label: 'Subject' },
-  { name: 'message', label: 'Your Message', textarea: true },
+  { name: 'message', label: 'Your Message', textarea: true, required: true },
 ];
+
+type Status = 'idle' | 'submitting' | 'success' | 'error';
 
 export default function Contact() {
   const [values, setValues] = useState<Record<string, string>>({});
   const [focused, setFocused] = useState<string | null>(null);
+  const [status, setStatus] = useState<Status>('idle');
+  const [feedback, setFeedback] = useState('');
 
-  function onSubmit(e: FormEvent) {
+  async function onSubmit(e: FormEvent) {
     e.preventDefault();
-    const subject = encodeURIComponent(values.subject || `Portfolio inquiry from ${values.name || 'someone'}`);
-    const body = encodeURIComponent(
-      `${values.message || ''}\n\n— ${values.name || ''}${values.email ? ` (${values.email})` : ''}`,
-    );
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+    if (status === 'submitting') return;
+
+    setStatus('submitting');
+    setFeedback('');
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: values.name || '',
+          email: values.email || '',
+          subject: values.subject || '',
+          message: values.message || '',
+        }),
+      });
+
+      const data = (await res.json().catch(() => ({}))) as { error?: string };
+
+      if (!res.ok) {
+        setStatus('error');
+        setFeedback(data.error || 'Something went wrong. Please try again.');
+        return;
+      }
+
+      setStatus('success');
+      setFeedback("Thanks for reaching out — I'll get back to you within a day.");
+      setValues({});
+    } catch {
+      setStatus('error');
+      setFeedback('Network error. Please check your connection and try again.');
+    }
   }
+
+  const isSubmitting = status === 'submitting';
 
   return (
     <>
@@ -115,6 +151,7 @@ export default function Contact() {
           <Reveal delay={0.1}>
             <form
               onSubmit={onSubmit}
+              noValidate
               className="relative overflow-hidden rounded-3xl border border-navy-700/60 bg-navy-900/50 p-7 backdrop-blur-sm sm:p-9"
             >
               <div className="pointer-events-none absolute -top-24 right-0 h-56 w-56 rounded-full bg-gold-500/10 blur-[90px]" />
@@ -123,16 +160,20 @@ export default function Contact() {
                 {fields.map((field) => (
                   <div key={field.name} className={field.textarea ? 'sm:col-span-2' : ''}>
                     <label
+                      htmlFor={field.name}
                       className={`mb-2 block text-xs font-bold uppercase tracking-widest transition-colors duration-300 ${
                         focused === field.name ? 'text-gold-400' : 'text-navy-400'
                       }`}
                     >
                       {field.label}
+                      {field.required && <span className="text-gold-500"> *</span>}
                     </label>
                     <div className="relative">
                       {field.textarea ? (
                         <textarea
+                          id={field.name}
                           rows={5}
+                          required={field.required}
                           value={values[field.name] || ''}
                           onChange={(e) => setValues((v) => ({ ...v, [field.name]: e.target.value }))}
                           onFocus={() => setFocused(field.name)}
@@ -142,7 +183,9 @@ export default function Contact() {
                         />
                       ) : (
                         <input
+                          id={field.name}
                           type={field.type || 'text'}
+                          required={field.required}
                           value={values[field.name] || ''}
                           onChange={(e) => setValues((v) => ({ ...v, [field.name]: e.target.value }))}
                           onFocus={() => setFocused(field.name)}
@@ -163,17 +206,49 @@ export default function Contact() {
                 ))}
               </div>
 
+              <AnimatePresence>
+                {feedback && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -8, height: 0 }}
+                    animate={{ opacity: 1, y: 0, height: 'auto' }}
+                    exit={{ opacity: 0, y: -8, height: 0 }}
+                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                    className="relative overflow-hidden"
+                  >
+                    <p
+                      className={`mt-6 rounded-xl border p-4 text-sm font-semibold ${
+                        status === 'success'
+                          ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-200'
+                          : 'border-red-500/30 bg-red-500/10 text-red-200'
+                      }`}
+                    >
+                      {feedback}
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
               <motion.button
                 type="submit"
-                whileHover={{ scale: 1.02, y: -2 }}
-                whileTap={{ scale: 0.98 }}
+                disabled={isSubmitting}
+                whileHover={isSubmitting ? undefined : { scale: 1.02, y: -2 }}
+                whileTap={isSubmitting ? undefined : { scale: 0.98 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 20 }}
-                className="group relative mt-8 inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-gold-500 px-8 py-4 text-sm font-bold text-navy-950 sm:w-auto"
+                className="group relative mt-8 inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-gold-500 px-8 py-4 text-sm font-bold text-navy-950 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
               >
                 <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-gold-300 via-gold-400 to-gold-300 transition-transform duration-500 group-hover:translate-x-0" />
                 <span className="relative z-10 flex items-center gap-2">
-                  Send Message
-                  <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                  {isSubmitting ? (
+                    <>
+                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-navy-950/40 border-t-navy-950" />
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      Send Message
+                      <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                    </>
+                  )}
                 </span>
               </motion.button>
             </form>

@@ -1,33 +1,28 @@
+'use client';
+
 import { projects } from '../../data/resume';
 import { staggerContainer } from '../ui/Reveal';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { SectionHeading } from '../ui/SectionHeading';
 import { ProjectCard } from '../ui/ProjectCard';
 import { ArrowUpRightIcon } from '../ui/icons';
 import { FeaturedProjectCard } from './FeaturedProjectCard';
 
-import aiProResumeImg from '../../assets/projects/aiproresume/1.png';
-import cognitiveImg from '../../assets/projects/cognitive/1.png';
-import chargedImg from '../../assets/projects/charged/1.png';
-import codefiedImg from '../../assets/projects/codefied/1.png';
-import vocaImg from '../../assets/projects/voca/1.png';
-import sprintoImg from '../../assets/projects/sprinto/1.png';
-
 const projectImages: Record<string, string> = {
-  'AI Pro Resume': aiProResumeImg,
-  'Cognitive IT Solutions': cognitiveImg,
-  Charged: chargedImg,
-  Codefied: codefiedImg,
-  Voca: vocaImg,
-  Sprinto: sprintoImg,
+  'AI Pro Resume': '/projects/aiproresume/1.png',
+  'Cognitive IT Solutions': '/projects/cognitive/1.png',
+  Charged: '/projects/charged/1.png',
+  Codefied: '/projects/codefied/1.png',
+  Voca: '/projects/voca/1.png',
+  Sprinto: '/projects/sprinto/1.png',
 };
 
 function ViewAllButton({ fullWidth = false }: { fullWidth?: boolean }) {
   return (
     <motion.div whileHover="hover" whileTap={{ scale: 0.97 }} className={fullWidth ? 'w-full' : 'inline-block'}>
       <Link
-        to="/projects"
+        href="/projects"
         className={`group relative flex items-center gap-3 overflow-hidden rounded-full border border-white/15 bg-white/[0.04] py-2 pl-6 pr-2 text-sm font-bold text-navy-50 backdrop-blur-xl backdrop-saturate-150 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] transition-colors duration-300 hover:border-gold-500/60 hover:bg-white/[0.08] ${
           fullWidth ? 'w-full justify-center' : ''
         }`}

@@ -1,12 +1,12 @@
 export const profile = {
   name: 'Hamza Ali',
-  role: 'Software Engineer',
+  role: 'Full Stack Engineer',
   tagline: 'Crafting fast, accessible, and beautifully animated interfaces.',
   summary:
-    'Highly motivated Software Engineer with 2+ years of experience crafting responsive and user-friendly web applications using HTML, CSS, JavaScript, and React. Proven ability to translate UI/UX designs into functional, engaging front-end solutions — with a focus on performance and accessibility.',
+    'Full stack engineer with 2+ years of experience building responsive, production-grade web applications end-to-end. I spent 15 months at Cognitive IT Solutions as a front-end developer, then joined Codefied in April 2025 — starting as a front-end developer and growing into a full stack (MERN) role, now covering both front-end and back-end development across client service projects and in-house products alike.',
   email: 'hamzavarin@gmail.com',
   phone: '+92 315 2291029',
-  github: 'https://github.com/HamzaAli198',
+  github: 'https://github.com/hamza-codefied',
   location: 'Garden West, Karachi, Sindh, 74450, Pakistan',
 } as const;
 
@@ -21,13 +21,22 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
+    role: 'Full Stack Developer (MERN)',
+    company: 'Codefied',
+    location: 'Karachi, Sindh, Pakistan',
+    start: 'Apr 2025',
+    end: 'Present',
+    description:
+      'Joined as a front-end developer and grew into a full stack role, now owning both front-end and back-end development end-to-end with the MERN stack — building and maintaining features across client service projects as well as in-house products.',
+  },
+  {
     role: 'Front-End Developer',
     company: 'Cognitive IT Solutions',
     location: 'Karachi, Sindh, Pakistan',
     start: 'Jan 2024',
-    end: 'Present',
+    end: 'Apr 2025',
     description:
-      'Develop and maintain high-quality, responsive front-end web applications using modern JavaScript frameworks like React.',
+      'Spent 15 months developing and maintaining high-quality, responsive front-end web applications using modern JavaScript frameworks like React.',
   },
   {
     role: 'Front-End Developer',
@@ -53,6 +62,18 @@ export const education: Education[] = [
     field: 'Computer Science',
     start: 'Jan 2020',
     end: 'Jan 2024',
+  },
+  {
+    school: "Saint Michael's Convent School",
+    field: 'A Levels',
+    start: '2018',
+    end: '2020',
+  },
+  {
+    school: "Saint Michael's Convent School",
+    field: 'O Levels',
+    start: '2016',
+    end: '2018',
   },
 ];
 

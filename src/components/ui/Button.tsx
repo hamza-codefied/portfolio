@@ -1,6 +1,8 @@
+'use client';
+
 import { motion } from 'framer-motion';
 import type { ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 
 type ButtonProps = {
   children: ReactNode;
@@ -50,7 +52,7 @@ export function Button({ children, to, href, variant = 'primary', className = ''
   if (to) {
     return (
       <motion.div {...motionProps} className="inline-block">
-        <Link to={to} className={classes}>
+        <Link href={to} className={classes}>
           <Inner variant={variant}>{children}</Inner>
         </Link>
       </motion.div>

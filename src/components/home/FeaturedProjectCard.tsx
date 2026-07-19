@@ -1,3 +1,5 @@
+'use client';
+
 import { motion, useMotionTemplate, useMotionValue, useSpring } from 'framer-motion';
 import type { MouseEvent } from 'react';
 import type { Project } from '../../data/resume';

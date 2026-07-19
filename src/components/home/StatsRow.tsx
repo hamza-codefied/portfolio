@@ -1,10 +1,15 @@
+'use client';
+
 import { motion } from 'framer-motion';
 import { useState } from 'react';
+import { projects, skillGroups } from '../../data/resume';
+
+const totalTools = skillGroups.reduce((sum, group) => sum + group.skills.length, 0);
 
 const stats = [
   { value: '2+', label: 'Years Experience' },
-  { value: '5', label: 'Live Projects Shipped' },
-  { value: '20+', label: 'Tools & Technologies' },
+  { value: `${projects.length}`, label: 'Live Projects Shipped' },
+  { value: `${totalTools}+`, label: 'Tools & Technologies' },
   { value: '100%', label: 'Client Satisfaction' },
 ];
 

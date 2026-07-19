@@ -1,6 +1,8 @@
+'use client';
+
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { usePathname } from 'next/navigation';
 import { Logo } from './Logo';
 
 const FIRST_LOAD_MS = 2600;
@@ -79,7 +81,7 @@ function LoaderOverlay({ duration }: { duration: number }) {
 }
 
 export function PageLoader() {
-  const { pathname } = useLocation();
+  const pathname = usePathname();
   const isFirstRef = useRef(true);
   const [loading, setLoading] = useState(true);
   const [duration, setDuration] = useState(FIRST_LOAD_MS);
@@ -92,8 +94,21 @@ export function PageLoader() {
     setDuration(dur);
     setLoading(true);
 
-    const timer = setTimeout(() => setLoading(false), dur);
-    return () => clearTimeout(timer);
+    const hideTimer = setTimeout(() => setLoading(false), dur);
+
+    // Safety net: the exit animation's onExitComplete normally restores
+    // scrolling, but requestAnimationFrame (and thus the exit animation) is
+    // paused while a tab is backgrounded. Guarantee scroll is never left
+    // locked by also unlocking on a timer just after the fade should finish.
+    const unlockTimer = setTimeout(() => {
+      unlockScroll();
+      isFirstRef.current = false;
+    }, dur + 1200);
+
+    return () => {
+      clearTimeout(hideTimer);
+      clearTimeout(unlockTimer);
+    };
   }, [pathname]);
 
   return (

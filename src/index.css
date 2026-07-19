@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @import "./fonts/stylesheet.css";
 
+/* Explicit sources so Tailwind v4 scans both the App Router and components. */
+@source "../app";
+@source "../src";
+
 @theme {
   /* Overrides Tailwind's default sans stack, so font-sans (and the
      unprefixed body font) renders in Helvetica Now Display everywhere. */

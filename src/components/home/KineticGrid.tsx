@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useRef } from 'react';
 
 type Dot = { hx: number; hy: number; x: number; y: number; vx: number; vy: number };

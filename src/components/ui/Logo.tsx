@@ -1,5 +1,3 @@
-import logo from '../../assets/shortlogo.png';
-
 type LogoProps = {
   className?: string;
 };
@@ -11,7 +9,7 @@ export function Logo({ className = '' }: LogoProps) {
       aria-label="Hamza — Software Engineer"
       className={className}
       style={{
-        backgroundImage: `url(${logo})`,
+        backgroundImage: 'url(/shortlogo.png)',
         backgroundRepeat: 'no-repeat',
         backgroundPosition: 'center',
         backgroundSize: 'cover',

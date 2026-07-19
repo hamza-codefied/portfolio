@@ -1,5 +1,7 @@
+'use client';
+
 import { motion } from 'framer-motion';
-import { NavLink } from 'react-router-dom';
+import Link from 'next/link';
 import { navLinks, profile } from '../../data/resume';
 import { Logo } from '../ui/Logo';
 import { GithubIcon, MailIcon, PhoneIcon } from '../ui/icons';
@@ -18,14 +20,14 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-6 py-16">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <NavLink to="/" className="group inline-flex items-center gap-1">
+            <Link href="/" className="group inline-flex items-center gap-1">
               <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl transition-all duration-300 group-hover:shadow-[0_0_20px_-4px_rgba(201,167,54,0.5)]">
                 <Logo className="h-full w-full transition-transform duration-500 group-hover:scale-110" />
               </span>
               <span className="text-xl font-extrabold text-navy-50">
                 amza<span className="text-gold-500">.</span>
               </span>
-            </NavLink>
+            </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-navy-300">
               {profile.tagline} Based in {profile.location.split(',').slice(1, 3).join(',').trim()}, open to
               remote opportunities worldwide.
@@ -53,14 +55,13 @@ export function Footer() {
             <ul className="mt-5 space-y-3">
               {[...navLinks, { label: 'Contact', to: '/contact' }].map((link) => (
                 <li key={link.to}>
-                  <NavLink
-                    to={link.to}
-                    end={link.to === '/'}
+                  <Link
+                    href={link.to}
                     className="group inline-flex items-center gap-2 text-sm text-navy-300 transition-colors duration-300 hover:text-navy-50"
                   >
                     <span className="h-px w-3 bg-navy-600 transition-all duration-300 group-hover:w-5 group-hover:bg-gold-500" />
                     {link.label}
-                  </NavLink>
+                  </Link>
                 </li>
               ))}
             </ul>

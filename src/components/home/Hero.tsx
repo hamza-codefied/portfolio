@@ -1,3 +1,5 @@
+'use client';
+
 import { motion } from 'framer-motion';
 import { profile } from '../../data/resume';
 import { Button } from '../ui/Button';
